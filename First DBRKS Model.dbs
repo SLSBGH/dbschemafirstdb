@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project name="First LDM" database="Databricks" notation_strict="true" id="e085c5d2-4cc9-4247-83cc-210c1e2d48e7" >
+	<schema name="product" catalogname="Sales" >
+		<table name="externalproduct" prior="external" generator_rows="150" >
+			<column name="productidentifier" prior="ProductIdentifier" type="BIGINT" mandatory="y" >
+				<comment><![CDATA[The unique identifier of a product.]]></comment>
+			</column>
+			<column name="productname" prior="ProductName" type="VARCHAR" length="150" mandatory="y" >
+				<comment><![CDATA[The (market) name of the product.]]></comment>
+			</column>
+			<column name="productshortdescription" prior="ProductShortDescription" type="STRING" mandatory="y" >
+				<comment><![CDATA[The short description of a product.]]></comment>
+			</column>
+			<column name="productcode" prior="ProductCode" type="VARCHAR" length="10" >
+				<comment><![CDATA[The code of the product.]]></comment>
+			</column>
+			<column name="createddate" prior="CreatedDate" type="DATE" mandatory="y" >
+				<comment><![CDATA[The date of when the product was created.]]></comment>
+			</column>
+			<column name="producttypename" prior="ProductTypeName" type="VARCHAR" length="150" mandatory="y" >
+				<comment><![CDATA[The name of the product type.]]></comment>
+			</column>
+			<column name="productcategoryname" prior="ProductCategoryName" type="VARCHAR" length="150" mandatory="y" />
+			<column name="homeproductindicator" prior="HomeProductIndicator" type="BOOLEAN" spec="logical_discriminator" >
+				<comment><![CDATA[The indicator that flags whether a product is externally source or home manufactured.]]></comment>
+			</column>
+			<column name="externalproductcode" prior="ExternalProductCode" type="VARCHAR" length="50" mandatory="y" >
+				<comment><![CDATA[The external code of a product.]]></comment>
+			</column>
+			<fk name="fk_product_producttype_0" to_schema="Sales.product" to_table="producttype" >
+				<fk_column name="producttypename" pk="producttypename" />
+			</fk>
+			<fk name="fk_product_productcategory_0" to_schema="Sales.product" to_table="productcategory" >
+				<fk_column name="productcategoryname" pk="productcategoryname" />
+			</fk>
+		</table>
+		<table name="homeproduct" prior="HomeProduct" generator_rows="150" >
+			<comment><![CDATA[A product that is manufactured within the UK.]]></comment>
+			<column name="productidentifier" prior="ProductIdentifier" type="BIGINT" mandatory="y" >
+				<comment><![CDATA[The unique identifier of a product.]]></comment>
+			</column>
+			<column name="productname" prior="ProductName" type="VARCHAR" length="150" mandatory="y" >
+				<comment><![CDATA[The (market) name of the product.]]></comment>
+			</column>
+			<column name="productshortdescription" prior="ProductShortDescription" type="STRING" mandatory="y" >
+				<comment><![CDATA[The short description of a product.]]></comment>
+			</column>
+			<column name="productcode" prior="ProductCode" type="VARCHAR" length="10" >
+				<comment><![CDATA[The code of the product.]]></comment>
+			</column>
+			<column name="createddate" prior="CreatedDate" type="DATE" mandatory="y" >
+				<comment><![CDATA[The date of when the product was created.]]></comment>
+			</column>
+			<column name="producttypename" prior="ProductTypeName" type="VARCHAR" length="150" mandatory="y" >
+				<comment><![CDATA[The name of the product type.]]></comment>
+			</column>
+			<column name="productcategoryname" prior="ProductCategoryName" type="VARCHAR" length="150" mandatory="y" />
+			<column name="homeproductindicator" prior="HomeProductIndicator" type="BOOLEAN" spec="logical_discriminator" >
+				<comment><![CDATA[The indicator that flags whether a product is externally source or home manufactured.]]></comment>
+			</column>
+			<column name="manufacturelocationname" prior="ManufactureLocationName" type="VARCHAR" length="250" />
+			<fk name="fk_product_producttype_1" to_schema="Sales.product" to_table="producttype" >
+				<fk_column name="producttypename" pk="producttypename" />
+			</fk>
+			<fk name="fk_product_productcategory_1" to_schema="Sales.product" to_table="productcategory" >
+				<fk_column name="productcategoryname" pk="productcategoryname" />
+			</fk>
+		</table>
+		<table name="productcategory" prior="ProductCategory" generator_rows="100" >
+			<comment><![CDATA[The category for a product.]]></comment>
+			<column name="productcategoryname" prior="ProductCategoryName" type="VARCHAR" length="150" mandatory="y" >
+				<comment><![CDATA[The name of the product category.]]></comment>
+			</column>
+			<column name="productcategorydescription" prior="ProductCategoryDescription" type="VARCHAR" length="1000" >
+				<comment><![CDATA[The description of the category.]]></comment>
+			</column>
+			<index name="pk_productcategory" unique="PRIMARY_KEY" >
+				<column name="productcategoryname" />
+			</index>
+		</table>
+		<table name="producttype" prior="ProductType" generator_rows="100" >
+			<comment><![CDATA[Reference data that determines the type of the product sold.]]></comment>
+			<column name="producttypename" prior="ProductTypeName" type="VARCHAR" length="150" mandatory="y" >
+				<comment><![CDATA[The name of the product type.]]></comment>
+			</column>
+			<column name="producttypedescription" prior="ProductTypeDescription" type="VARCHAR" length="1000" mandatory="y" >
+				<comment><![CDATA[The description of the product type.]]></comment>
+			</column>
+			<index name="pk_producttype" unique="PRIMARY_KEY" >
+				<column name="producttypename" />
+			</index>
+		</table>
+	</schema>
+	<diagram_group name="Default" id="15f7601d-871d-4433-af6e-a7205aa07f90" >
+		<diagram name="Default Diagram" id="40196077-f3f7-4773-a9df-6e9d5acf85dd" confirmed="y" show_relation="columns" >
+			<callout x="57" y="57" pointer="Round" >
+				<comment><![CDATA[- Create new entities by right-clicking the diagram. 
+- Double-click entity headers to edit.
+- Get a better understanding of the schema by creating multiple diagrams.
+- Convert the logical design to physical design and deploy it into the database.]]></comment>
+			</callout>
+		</diagram>
+	</diagram_group>
+	<diagram_group name="Product &amp; Order" id="d92d93dd-541a-49c8-aac7-4b87ac37addc" >
+		<diagram name="Product &amp; Order" id="7a845716-56ea-46e4-9492-006a961d56f6" confirmed="y" joined_routing="y" show_column_type="y" show_relation="columns" color="FFFFB3" >
+			<entity schema="Sales.product" name="externalproduct" color="C1D8EE" x="57" y="266" />
+			<entity schema="Sales.product" name="homeproduct" color="C1D8EE" x="1083" y="228" />
+			<entity schema="Sales.product" name="productcategory" color="ECEEC1" x="589" y="323" />
+			<entity schema="Sales.product" name="producttype" color="ECEEC1" x="570" y="57" />
+			<script name="external_001" id="1b5f4517-d5c5-4bb8-b7a1-1e715993ef4c" language="SQL" >
+				<string><![CDATA[CREATE TABLE `Sales`.product.external ( 
+	productidentifier BIGINT NOT NULL COMMENT 'The unique identifier of a product.',
+	productname VARCHAR(150) NOT NULL COMMENT 'The (market) name of the product.',
+	productshortdescription STRING NOT NULL COMMENT 'The short description of a product.',
+	productcode VARCHAR(10) COMMENT 'The code of the product.',
+	createddate DATE NOT NULL COMMENT 'The date of when the product was created.',
+	producttypename VARCHAR(150) NOT NULL COMMENT 'The name of the product type.',
+	productcategoryname VARCHAR(150) NOT NULL,
+	externalproductcode VARCHAR(50) NOT NULL COMMENT 'The external code of a product.'
+ );
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productidentifier comment 'The unique identifier of a product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productname comment 'The (market) name of the product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productshortdescription comment 'The short description of a product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productcode comment 'The code of the product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN createddate comment 'The date of when the product was created.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN producttypename comment 'The name of the product type.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN homeproductindicator comment 'The indicator that flags whether a product is externally source or home manufactured.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN externalproductcode comment 'The external code of a product.';
+
+ALTER TABLE `Sales`.product.external ADD CONSTRAINT fk_product_producttype_0 FOREIGN KEY ( producttypename ) REFERENCES `Sales`.product.producttype( producttypename ) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+ALTER TABLE `Sales`.product.external ADD CONSTRAINT fk_product_productcategory_0 FOREIGN KEY ( productcategoryname ) REFERENCES `Sales`.product.productcategory( productcategoryname ) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+]]></string>
+			</script>
+			<script name="external_002" id="3cc91ab6-ea5d-40fb-870d-abbfeef5c51b" language="SQL" >
+				<string><![CDATA[CREATE TABLE `Sales`.product.external ( 
+	productidentifier BIGINT NOT NULL COMMENT 'The unique identifier of a product.',
+	productname VARCHAR(150) NOT NULL COMMENT 'The (market) name of the product.',
+	productshortdescription STRING NOT NULL COMMENT 'The short description of a product.',
+	productcode VARCHAR(10) COMMENT 'The code of the product.',
+	createddate DATE NOT NULL COMMENT 'The date of when the product was created.',
+	producttypename VARCHAR(150) NOT NULL COMMENT 'The name of the product type.',
+	productcategoryname VARCHAR(150) NOT NULL,
+	externalproductcode VARCHAR(50) NOT NULL COMMENT 'The external code of a product.'
+ );
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productidentifier comment 'The unique identifier of a product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productname comment 'The (market) name of the product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productshortdescription comment 'The short description of a product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productcode comment 'The code of the product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN createddate comment 'The date of when the product was created.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN producttypename comment 'The name of the product type.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN homeproductindicator comment 'The indicator that flags whether a product is externally source or home manufactured.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN externalproductcode comment 'The external code of a product.';
+
+ALTER TABLE `Sales`.product.external ADD CONSTRAINT fk_product_producttype_0 FOREIGN KEY ( producttypename ) REFERENCES `Sales`.product.producttype( producttypename ) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+ALTER TABLE `Sales`.product.external ADD CONSTRAINT fk_product_productcategory_0 FOREIGN KEY ( productcategoryname ) REFERENCES `Sales`.product.productcategory( productcategoryname ) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+]]></string>
+			</script>
+			<script name="external_003" id="5035d158-a638-4704-9c4a-ce49fa3370d3" language="SQL" >
+				<string><![CDATA[CREATE TABLE `Sales`.product.external ( 
+	productidentifier BIGINT NOT NULL COMMENT 'The unique identifier of a product.',
+	productname VARCHAR(150) NOT NULL COMMENT 'The (market) name of the product.',
+	productshortdescription STRING NOT NULL COMMENT 'The short description of a product.',
+	productcode VARCHAR(10) COMMENT 'The code of the product.',
+	createddate DATE NOT NULL COMMENT 'The date of when the product was created.',
+	producttypename VARCHAR(150) NOT NULL COMMENT 'The name of the product type.',
+	productcategoryname VARCHAR(150) NOT NULL,
+	externalproductcode VARCHAR(50) NOT NULL COMMENT 'The external code of a product.'
+ );
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productidentifier comment 'The unique identifier of a product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productname comment 'The (market) name of the product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productshortdescription comment 'The short description of a product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN productcode comment 'The code of the product.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN createddate comment 'The date of when the product was created.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN producttypename comment 'The name of the product type.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN homeproductindicator comment 'The indicator that flags whether a product is externally source or home manufactured.';
+
+ALTER TABLE `Sales`.product.external ALTER COLUMN externalproductcode comment 'The external code of a product.';
+
+ALTER TABLE `Sales`.product.external ADD CONSTRAINT fk_product_producttype_0 FOREIGN KEY ( producttypename ) REFERENCES `Sales`.product.producttype( producttypename ) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+ALTER TABLE `Sales`.product.external ADD CONSTRAINT fk_product_productcategory_0 FOREIGN KEY ( productcategoryname ) REFERENCES `Sales`.product.productcategory( productcategoryname ) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+]]></string>
+			</script>
+		</diagram>
+	</diagram_group>
+</project>
