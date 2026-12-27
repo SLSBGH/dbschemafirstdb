@@ -86,6 +86,7 @@
 			<column name="producttypedescription" prior="ProductTypeDescription" type="VARCHAR" length="1000" mandatory="y" >
 				<comment><![CDATA[The description of the product type.]]></comment>
 			</column>
+			<column name="producttypeloadeddate" type="TIMESTAMP" />
 			<index name="pk_producttype" unique="PRIMARY_KEY" >
 				<column name="producttypename" />
 			</index>
